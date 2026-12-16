@@ -3,9 +3,14 @@
 </div>
 
 <p align="center">
+  <a href="https://fitpulse-api-c7dp.onrender.com/">
+    <img src="https://img.shields.io/badge/Live_App-fitpulse--api.onrender.com-10B981?style=for-the-badge&logo=render&logoColor=white" alt="FitPulse Live App" />
+  </a>
+  <a href="https://www.linkedin.com/in/rohitsharma6359/">
+    <img src="https://img.shields.io/badge/LinkedIn-rohitsharma6359-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
   <img src="https://img.shields.io/badge/Core_Repo-Private_Production_Code-0f172a?style=for-the-badge&logo=github" alt="Private Core Code" />
   <img src="https://img.shields.io/badge/Stack-Java_21_%7C_Spring_Boot_%7C_React_19_%7C_PostgreSQL-10B981?style=for-the-badge" alt="Tech Stack" />
-  <img src="https://img.shields.io/badge/Platforms-Web_%7C_Android_%7C_PWA-06b6d4?style=for-the-badge" alt="Platforms" />
 </p>
 
 > **Note:** This repository contains **public UI/UX prototypes, interactive product demos, and high-level architecture documentation** for **FitPulse**. The proprietary backend, frontend application source code, and database schemas remain in a separate private repository.
