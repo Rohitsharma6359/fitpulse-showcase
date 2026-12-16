@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:059669,100:06b6d4&height=170&section=header&text=FitPulse%20Showcase&fontSize=40&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Interactive%20Product%20Demos%20%26%20System%20Architecture%20(Public%20Preview)&descAlignY=58&descSize=15" width="100%" alt="FitPulse Showcase Header" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:059669,100:06b6d4&height=170&section=header&text=FitPulse%20Showcase&fontSize=40&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Interactive%20Product%20Demos%20%2B%20System%20Architecture&descAlignY=58&descSize=15" width="100%" alt="FitPulse Showcase Header" />
 </div>
 
 <p align="center">
