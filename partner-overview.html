@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitPulse · 1-Page Partner Overview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #090d16;
+      --foreground: #f8fafc;
+      --card: #111827;
+      --border: rgba(148, 163, 184, 0.22);
+      --card-border: rgba(148, 163, 184, 0.14);
+      --muted-foreground: #94a3b8;
+      --primary: #10b981;
+      --primary-foreground: #022c22;
+      --success: #34d399;
+      --warning: #f59e0b;
+    }
+    body { background: var(--background); color: var(--foreground); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; padding: 0 !important; }
+      .print-sheet {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 12px 16px !important;
+        max-width: 100% !important;
+      }
+      .print-card {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .print-muted { color: #475569 !important; }
+      .print-accent { color: #059669 !important; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-4 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-4">
+
+    <header class="no-print bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <a href="./index.html" class="text-xs font-semibold text-[var(--primary)] hover:underline">← Back to FitPulse Showcase</a>
+          <h1 class="text-lg sm:text-xl font-bold mt-0.5">FitPulse · 1-Page Gym Partner Overview</h1>
+        </div>
+        <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer self-start lg:self-auto">
+          Print / Save A4 PDF
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+        <span class="font-semibold text-[var(--muted-foreground)]">Customize Preview:</span>
+        <input id="inp-gym" type="text" value="Your Partner Gym" oninput="syncMeta()" placeholder="Gym Name"
+          class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] w-44" />
+        <input id="inp-city" type="text" value="Gandhinagar" oninput="syncMeta()" placeholder="City / Area"
+          class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] w-32" />
+        <input id="inp-phone" type="text" value="+91 XXXXX XXXXX" oninput="syncMeta()" placeholder="Contact Phone"
+          class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] w-36" />
+        <input id="inp-url" type="text" value="fitpulse.app" oninput="syncMeta()" placeholder="Website URL"
+          class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] w-40" />
+      </div>
+    </header>
+
+    <section class="print-sheet bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5 shadow-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--primary)] print-accent">
+            <span>FitPulse AI Fitness &amp; Coaching Platform</span>
+            <span>·</span>
+            <span id="out-city">Gandhinagar Partner Brief</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Turn Every New Member at <span id="out-gym" class="text-[var(--primary)] print-accent">Your Partner Gym</span> Into a Long-Term Renewal
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] print-muted">
+            Give your trainers a professional client-management portal and give every member an AI diet, workout &amp; sleep companion—live in 10 minutes with zero app-development cost.
+          </p>
+        </div>
+        <div class="print-card bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 text-center shrink-0">
+          <div class="text-[11px] font-bold uppercase text-[var(--primary)] print-accent">Launch Trial</div>
+          <div class="text-xl font-extrabold">30 Days FREE</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] print-muted">Zero Setup Risk</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="print-card bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3.5 space-y-1">
+          <div class="font-bold text-[var(--warning)]">Problem #1 · Month-1 Drop-Off</div>
+          <p class="text-[var(--muted-foreground)] print-muted">New joiners quit after 3–6 weeks when they lack clear nutrition guidance and visible early progress.</p>
+        </div>
+        <div class="print-card bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3.5 space-y-1">
+          <div class="font-bold text-[var(--warning)]">Problem #2 · WhatsApp Chaos</div>
+          <p class="text-[var(--muted-foreground)] print-muted">Trainers send static diet charts over WhatsApp with no unified view of daily calories, protein, sleep, or workouts.</p>
+        </div>
+        <div class="print-card bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3.5 space-y-1">
+          <div class="font-bold text-[var(--success)] print-accent">Simple ROI</div>
+          <p class="text-[var(--muted-foreground)] print-muted">Structured coaching + AI tracking keeps members consistent—retaining just 2 renewals a month covers the platform.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="print-card bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-4 space-y-2">
+          <div class="text-sm font-bold text-[var(--primary)] print-accent">What Trainers Get</div>
+          <ul class="space-y-1.5 text-[var(--muted-foreground)] print-muted">
+            <li><strong>✓ Shareable Trainer Code &amp; Invite Link:</strong> New members link to their gym coach in 10 seconds.</li>
+            <li><strong>✓ 20+ Client Split View Workspace:</strong> Filter by <em>Logged Today</em> vs. <em>Needs Check-in</em>, or search by name, email, ID, or goal.</li>
+            <li><strong>✓ Full Member Profile &amp; Daily Logs:</strong> View weight vs. target, BMI, body fat %, BMR/TDEE, meals, workouts, steps &amp; sleep.</li>
+            <li><strong>✓ 1-Click Program Assignment:</strong> Push Workout Splits, activate Diet Plans, and update guidance notes directly.</li>
+          </ul>
+        </div>
+
+        <div class="print-card bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-4 space-y-2">
+          <div class="text-sm font-bold text-[var(--primary)] print-accent">What Members Get (Web · Android · iPhone PWA)</div>
+          <ul class="space-y-1.5 text-[var(--muted-foreground)] print-muted">
+            <li><strong>✓ AI Copilot &amp; Meal Photo Scan:</strong> Log regional &amp; global meals by typing, speaking, or snapping a plate photo.</li>
+            <li><strong>✓ Camera Barcode Scanner &amp; PDFs:</strong> Scan packaged items instantly and export Weekly Nutrition &amp; Workout Split PDFs.</li>
+            <li><strong>✓ Guided Workouts &amp; PR Tracking:</strong> Workout splits with exercise video guides, progressive overload tracking &amp; Leaderboard.</li>
+            <li><strong>✓ Sleep &amp; Recovery Tracking:</strong> Track sleep duration &amp; readiness score alongside steps and water hydration.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">Partner Plan Options (After 30-Day Free Pilot)</h3>
+          <span class="text-[11px] font-semibold text-[var(--primary)] print-accent">Setup Fee Waived on Quarterly &amp; Annual Commitments</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+          <div class="print-card bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+            <div class="font-bold">Founding Flat</div>
+            <div class="text-lg font-extrabold">₹1,999 <span class="text-[11px] font-normal text-[var(--muted-foreground)]">/mo</span></div>
+            <div class="text-[11px] text-[var(--muted-foreground)] print-muted">Up to 150 members &amp; 5 trainers</div>
+          </div>
+          <div class="print-card bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+            <div class="font-bold">Per-Member Monthly</div>
+            <div class="text-lg font-extrabold">₹49 <span class="text-[11px] font-normal text-[var(--muted-foreground)]">/member/mo</span></div>
+            <div class="text-[11px] text-[var(--muted-foreground)] print-muted">Flexible month-to-month plan</div>
+          </div>
+          <div class="print-card bg-[var(--background)] border border-[var(--primary)] rounded-xl p-3 space-y-1">
+            <div class="font-bold text-[var(--primary)] print-accent">Quarterly (Popular)</div>
+            <div class="text-lg font-extrabold">₹99 <span class="text-[11px] font-normal text-[var(--muted-foreground)]">/member (3 mo)</span></div>
+            <div class="text-[11px] text-[var(--muted-foreground)] print-muted">₹33/mo effective · ₹0 Setup Fee</div>
+          </div>
+          <div class="print-card bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+            <div class="font-bold">Annual Partner</div>
+            <div class="text-lg font-extrabold">₹279 <span class="text-[11px] font-normal text-[var(--muted-foreground)]">/member/yr</span></div>
+            <div class="text-[11px] text-[var(--muted-foreground)] print-muted">~₹23/mo effective · ₹0 Setup Fee</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+        <div class="text-[var(--muted-foreground)] print-muted">
+          <strong>Start in 3 Steps:</strong> 1. Set up trainers (10 mins) → 2. Members link via Trainer Code → 3. Review engagement after 30 days.
+        </div>
+        <div class="font-bold text-right">
+          <span>Rohit Sharma · </span>
+          <span id="out-phone">+91 XXXXX XXXXX</span>
+          <span> · </span>
+          <span id="out-url" class="text-[var(--primary)] print-accent">fitpulse.app</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function syncMeta() {
+      const gym = document.getElementById('inp-gym').value.trim() || 'Your Partner Gym';
+      const city = document.getElementById('inp-city').value.trim() || 'Gandhinagar';
+      const phone = document.getElementById('inp-phone').value.trim() || '+91 XXXXX XXXXX';
+      const url = document.getElementById('inp-url').value.trim() || 'fitpulse.app';
+      document.getElementById('out-gym').textContent = gym;
+      document.getElementById('out-city').textContent = city + ' Partner Brief';
+      document.getElementById('out-phone').textContent = phone;
+      document.getElementById('out-url').textContent = url;
+    }
+  </script>
+</body>
+</html>

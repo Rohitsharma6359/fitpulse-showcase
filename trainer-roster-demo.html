@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitPulse Trainer Hub (20+ Clients Demo)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #090d16;
+      --foreground: #f8fafc;
+      --card: #111827;
+      --border: rgba(148, 163, 184, 0.22);
+      --card-border: rgba(148, 163, 184, 0.14);
+      --muted-foreground: #94a3b8;
+      --primary: #10b981;
+      --primary-foreground: #022c22;
+      --success: #34d399;
+      --warning: #f59e0b;
+      --chart-1: #06b6d4;
+      --chart-2: #10b981;
+    }
+    body { background: var(--background); color: var(--foreground); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-4 sm:p-6">
+  <div class="max-w-7xl mx-auto space-y-4">
+
+    <!-- Top Switcher -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1">
+        <a href="./index.html" class="inline-block text-xs font-semibold text-[var(--primary)] hover:underline mb-1">← Back to FitPulse Showcase</a>
+        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+          <span class="inline-block w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          <span>FitPulse Trainer Hub · 20-Client Scalability Demo</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Compare Approaches for 20+ Clients</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Switch between <strong>Option 1 (Split View)</strong> and <strong>Option 2 (Table + Drawer)</strong>, filter/search the 20 clients below, and click any client.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--background)] p-1 text-xs font-semibold">
+          <button id="btn-split" type="button" onclick="setLayout('split')" class="px-3 py-1.5 rounded-lg cursor-pointer transition">
+            Option 1: Split View
+          </button>
+          <button id="btn-table" type="button" onclick="setLayout('table')" class="px-3 py-1.5 rounded-lg cursor-pointer transition">
+            Option 2: Table + Drawer
+          </button>
+        </div>
+
+        <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--background)] p-1 text-xs font-semibold">
+          <button id="btn-desktop" type="button" onclick="setVp('desktop')" class="px-3 py-1.5 rounded-lg cursor-pointer transition">
+            Desktop
+          </button>
+          <button id="btn-mobile" type="button" onclick="setVp('mobile')" class="px-3 py-1.5 rounded-lg cursor-pointer transition">
+            Mobile (390px)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Interactive Stage -->
+    <main class="flex justify-center">
+      <div id="stage" class="w-full space-y-4"></div>
+    </main>
+
+  </div>
+
+  <script>
+    const FIRST = ['Aarav', 'Neha', 'Rohan', 'Priya', 'Kabir', 'Ananya', 'Vikram', 'Simran', 'Arjun', 'Meera', 'Dev', 'Kriti', 'Siddharth', 'Ishita', 'Karan', 'Pooja', 'Yash', 'Riya', 'Manav', 'Tanvi'];
+    const GOALS = ['LOSE WEIGHT', 'BUILD MUSCLE', 'MAINTAIN', 'RECOMPOSITION'];
+    const ACTIVITY = ['SEDENTARY', 'LIGHT', 'MODERATE', 'VERY ACTIVE'];
+    const DIETS = ['High-Protein Fat Loss', 'Lean Bulk 2600', 'Balanced Maintain', 'Vegetarian Cut'];
+
+    const CLIENTS = FIRST.map((name, i) => {
+      const targetCal = 1800 + (i % 5) * 200;
+      const logged = i % 4 !== 2; // 15 active today, 5 need check-in
+      const cal = logged ? Math.round(targetCal * (0.65 + (i % 4) * 0.1)) : 0;
+      const targetPro = 120 + (i % 4) * 20;
+      const pro = logged ? Math.round(targetPro * (0.6 + (i % 3) * 0.15)) : 0;
+      const mins = logged ? (i % 3 === 0 ? 50 : 35) : 0;
+      const steps = logged ? 4500 + i * 320 : 800;
+      const sleepMin = 370 + (i % 5) * 25;
+      const gender = i % 2 === 0 ? 'MALE' : 'FEMALE';
+      const age = 22 + (i % 14);
+      const heightCm = gender === 'MALE' ? 170 + (i % 12) : 158 + (i % 10);
+      const weightKg = Number((gender === 'MALE' ? 72 + (i % 15) : 56 + (i % 14)).toFixed(1));
+      const targetWeightKg = Number((GOALS[i % GOALS.length] === 'BUILD MUSCLE' ? weightKg + 4 : weightKg - 5).toFixed(1));
+      const bmi = Number((weightKg / Math.pow(heightCm / 100, 2)).toFixed(1));
+      const bodyFat = Number((gender === 'MALE' ? 14 + (i % 10) : 21 + (i % 9)).toFixed(1));
+      const bmr = Math.round(10 * weightKg + 6.25 * heightCm - 5 * age + (gender === 'MALE' ? 5 : -161));
+      const tdee = Math.round(bmr * (1.35 + (i % 4) * 0.12));
+      return {
+        id: i + 1,
+        name: `${name} ${['Patel', 'Sharma', 'Verma', 'Nair', 'Singh'][i % 5]}`,
+        email: `${name.toLowerCase()}@fitpulse.com`,
+        goal: GOALS[i % GOALS.length],
+        tier: i % 3 === 0 ? 'PRO' : 'FREE',
+        joinedDate: `2026-11-${String(10 + (i % 18)).padStart(2, '0')}`,
+        age,
+        gender,
+        heightCm,
+        weightKg,
+        targetWeightKg,
+        bmi,
+        bodyFat,
+        activity: ACTIVITY[i % ACTIVITY.length],
+        bmr,
+        tdee,
+        dietPlan: DIETS[i % DIETS.length],
+        targetCal,
+        cal,
+        targetPro,
+        pro,
+        mins,
+        steps,
+        sleepMin,
+        logged,
+        note: i === 0 ? 'Keep protein >= 140g today and add 2.5kg to squats.' : ''
+      };
+    });
+
+    let state = {
+      layout: 'split',     // 'split' | 'table'
+      vp: 'desktop',       // 'desktop' | 'mobile'
+      search: '',
+      filter: 'ALL',       // 'ALL' | 'LOGGED' | 'NEEDS'
+      page: 1,
+      pageSize: 8,
+      selectedId: 1,
+      drawerOpen: false,   // used for Option 2 or Mobile detail view
+      activeTab: 'details'
+    };
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return CLIENTS.filter(c => {
+        if (q && !c.name.toLowerCase().includes(q) && !c.email.toLowerCase().includes(q)) return false;
+        if (state.filter === 'LOGGED') return c.logged;
+        if (state.filter === 'NEEDS') return !c.logged;
+        return true;
+      });
+    }
+
+    function selectClient(id) {
+      state.selectedId = id;
+      if (state.layout === 'table' || state.vp === 'mobile') {
+        state.drawerOpen = true;
+      }
+      render();
+    }
+
+    function saveNote() {
+      const inp = document.getElementById('note-input');
+      const client = CLIENTS.find(c => c.id === state.selectedId);
+      if (client && inp) {
+        client.note = inp.value;
+        const msg = document.getElementById('note-saved-msg');
+        if (msg) {
+          msg.textContent = 'Saved note for ' + client.name;
+          setTimeout(() => { if (msg) msg.textContent = ''; }, 2000);
+        }
+      }
+    }
+
+    function setLayout(l) { state.layout = l; state.drawerOpen = false; state.page = 1; render(); }
+    function setVp(v) { state.vp = v; state.drawerOpen = false; render(); }
+
+    function toolbarHtml(filteredCount) {
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Trainer Code: ROH-4K9A</span>
+              <span class="mx-2 text-[var(--muted-foreground)]">•</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Showing <strong>${filteredCount}</strong> of ${CLIENTS.length} active clients</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold">Pending Requests (2)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Copy Invite Link</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <input type="text" placeholder="Search 20 clients by name or email..."
+              value="${state.search.replace(/"/g, '&quot;')}"
+              oninput="state.search=this.value;state.page=1;render()"
+              class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+            <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+              ${[
+                ['ALL', `All (${CLIENTS.length})`],
+                ['LOGGED', `Active Today (${CLIENTS.filter(c=>c.logged).length})`],
+                ['NEEDS', `Needs Check-in (${CLIENTS.filter(c=>!c.logged).length})`]
+              ].map(([k, lbl]) => `
+                <button type="button" onclick="state.filter='${k}';state.page=1;render()"
+                  class="px-2.5 py-1.5 rounded-lg border cursor-pointer ${state.filter === k
+                    ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'border-[var(--card-border)] bg-[var(--background)]'}">
+                  ${lbl}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function clientDetailHtml(client, showBackBtn) {
+      if (!client) return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-sm text-[var(--muted-foreground)]">Select a client to inspect their progress.</div>`;
+      const calPct = Math.min(100, Math.round((client.cal / client.targetCal) * 100));
+      const proPct = Math.min(100, Math.round((client.pro / client.targetPro) * 100));
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+          ${showBackBtn ? `
+            <button type="button" onclick="state.drawerOpen=false;render()"
+              class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold cursor-pointer">
+              ← Back to All Clients
+            </button>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold">
+                ${client.name.charAt(0)}
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-base font-bold">${client.name}</h2>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border border-[var(--card-border)] bg-[var(--background)]">${client.tier}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)]">${client.email} · ${client.age}y ${client.gender} · ${client.weightKg}kg → ${client.targetWeightKg}kg</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${client.logged ? 'text-[var(--success)]' : 'text-[var(--warning)]'} bg-[var(--background)] border border-[var(--card-border)]">
+              ${client.logged ? 'Logged Today' : 'Needs Check-in'}
+            </span>
+          </div>
+
+          <!-- Quick Client Profile Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-2.5">
+            <div><span class="text-[var(--muted-foreground)]">Height / BMI:</span> <strong>${client.heightCm} cm · ${client.bmi}</strong></div>
+            <div><span class="text-[var(--muted-foreground)]">Body Fat:</span> <strong>${client.bodyFat}%</strong></div>
+            <div><span class="text-[var(--muted-foreground)]">BMR / TDEE:</span> <strong>${client.bmr} / ${client.tdee}</strong></div>
+            <div><span class="text-[var(--muted-foreground)]">Activity:</span> <strong>${client.activity}</strong></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="text-[var(--muted-foreground)]">Calories</div>
+              <div class="text-sm font-bold">${client.cal} / ${client.targetCal}</div>
+              <div class="h-1.5 rounded-full bg-[var(--card-border)]"><div class="h-full rounded-full bg-[var(--chart-1)]" style="width:${calPct}%"></div></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="text-[var(--muted-foreground)]">Protein</div>
+              <div class="text-sm font-bold">${client.pro}g / ${client.targetPro}g</div>
+              <div class="h-1.5 rounded-full bg-[var(--card-border)]"><div class="h-full rounded-full bg-[var(--chart-2)]" style="width:${proPct}%"></div></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Workout</div>
+              <div class="text-sm font-bold">${client.mins} min</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Steps &amp; Sleep</div>
+              <div class="text-sm font-bold">${client.steps.toLocaleString()} · ${Math.floor(client.sleepMin/60)}h ${client.sleepMin%60}m</div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="flex flex-wrap gap-1.5 border-b border-[var(--card-border)] pb-2 text-xs font-semibold">
+            ${[['details','Client Details'],['nutrition','Meals'],['workouts','Workouts'],['sleep','Sleep & Steps']].map(([k,l])=>`
+              <button type="button" onclick="state.activeTab='${k}';render()"
+                class="px-3 py-1.5 rounded-lg cursor-pointer ${state.activeTab===k ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--background)] border border-[var(--card-border)]'}">
+                ${l}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3">
+            ${state.activeTab === 'details'
+              ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[var(--foreground)]">
+                  <div><span class="text-[var(--muted-foreground)]">Goal:</span> <strong>${client.goal}</strong></div>
+                  <div><span class="text-[var(--muted-foreground)]">Active Diet Plan:</span> <strong>${client.dietPlan}</strong></div>
+                  <div><span class="text-[var(--muted-foreground)]">Current → Target Weight:</span> <strong>${client.weightKg} kg → ${client.targetWeightKg} kg</strong></div>
+                  <div><span class="text-[var(--muted-foreground)]">Age / Gender / Height:</span> <strong>${client.age} yrs · ${client.gender} · ${client.heightCm} cm</strong></div>
+                  <div><span class="text-[var(--muted-foreground)]">BMI / Body Fat:</span> <strong>${client.bmi} BMI · ${client.bodyFat}% BF</strong></div>
+                  <div><span class="text-[var(--muted-foreground)]">Joined Roster:</span> <strong>${client.joinedDate} (${client.tier})</strong></div>
+                </div>`
+              : state.activeTab === 'nutrition'
+              ? (client.logged ? 'Breakfast: 3 Boiled Eggs · Lunch: Dal Tadka & 2 Rotis · Dinner: Grilled Chicken 200g' : 'No meals logged today yet.')
+              : state.activeTab === 'workouts'
+              ? (client.mins > 0 ? `Completed Push Hypertrophy (${client.mins} min, 14 sets logged)` : 'No workouts logged today.')
+              : `Sleep: ${Math.floor(client.sleepMin/60)}h ${client.sleepMin%60}m · Steps: ${client.steps.toLocaleString()} / 10,000`}
+          </div>
+
+          <!-- Coach Notes + Assign -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="space-y-2 text-xs">
+              <div class="font-bold">Coach Note for ${client.name}</div>
+              <textarea id="note-input" rows="2" class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs"
+                placeholder="Write today's coaching instruction...">${client.note || ''}</textarea>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="saveNote()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold cursor-pointer">Save Note</button>
+                <span id="note-saved-msg" class="text-[var(--success)] font-semibold"></span>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="font-bold">Assign Split or Diet Plan</div>
+              <select class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+                <option>Push / Pull / Legs (Hypertrophy)</option>
+                <option>Upper / Lower 4-Day</option>
+                <option>High-Protein Fat Loss (2,000 kcal)</option>
+              </select>
+              <button type="button" onclick="alert('Assigned plan to ${client.name}!')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-bold cursor-pointer">
+                Send Plan to Client
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSplitView(filtered, selectedClient, isMobile) {
+      if (isMobile && state.drawerOpen) {
+        return clientDetailHtml(selectedClient, true);
+      }
+
+      const listHtml = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2">
+          <div class="text-xs font-bold text-[var(--muted-foreground)] px-1 flex justify-between">
+            <span>ROSTER (${filtered.length})</span>
+            <span>Compact 1-Row List</span>
+          </div>
+          <div class="space-y-1.5 max-h-[520px] overflow-y-auto pr-1">
+            ${filtered.map(c => {
+              const active = c.id === state.selectedId;
+              return `
+                <button type="button" onclick="selectClient(${c.id})"
+                  class="w-full text-left px-2.5 py-2 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition ${active
+                    ? 'border-[var(--primary)] bg-[var(--background)]'
+                    : 'border-[var(--card-border)] bg-[var(--background)] opacity-85 hover:opacity-100'}">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2 h-2 rounded-full shrink-0 ${c.logged ? 'bg-[var(--success)]' : 'bg-[var(--warning)]'}"></span>
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold truncate">${c.name} <span class="font-normal text-[var(--muted-foreground)]">(${c.weightKg}kg)</span></div>
+                      <div class="text-xs text-[var(--muted-foreground)] truncate">${c.cal} kcal · ${c.mins}m workout · ${c.goal}</div>
+                    </div>
+                  </div>
+                  <span class="text-xs font-semibold text-[var(--primary)] shrink-0">${active ? 'Viewing' : '→'}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      if (isMobile) return listHtml;
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-4">${listHtml}</div>
+          <div class="lg:col-span-8">${clientDetailHtml(selectedClient, false)}</div>
+        </div>
+      `;
+    }
+
+    function renderTableView(filtered, selectedClient, isMobile) {
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      const page = Math.min(state.page, totalPages);
+      const slice = filtered.slice((page - 1) * state.pageSize, page * state.pageSize);
+
+      const tableHtml = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-3">
+          ${isMobile ? `
+            <div class="space-y-2">
+              ${slice.map(c => `
+                <div onclick="selectClient(${c.id})" class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--background)] flex items-center justify-between gap-2 cursor-pointer text-xs">
+                  <div class="min-w-0">
+                    <div class="font-bold truncate">${c.name} · <span class="font-normal text-[var(--muted-foreground)]">${c.weightKg}→${c.targetWeightKg}kg</span></div>
+                    <div class="text-[var(--muted-foreground)]">${c.cal}/${c.targetCal} kcal · P ${c.pro}g · ${c.mins}m</div>
+                  </div>
+                  <span class="px-2 py-1 rounded-lg border border-[var(--border)] font-bold shrink-0">Inspect</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                    <th class="py-2 px-2">Client</th>
+                    <th class="py-2 px-2">Profile &amp; Goal</th>
+                    <th class="py-2 px-2">Calories</th>
+                    <th class="py-2 px-2">Protein</th>
+                    <th class="py-2 px-2">Workout</th>
+                    <th class="py-2 px-2">Steps</th>
+                    <th class="py-2 px-2">Sleep</th>
+                    <th class="py-2 px-2">Status</th>
+                    <th class="py-2 px-2 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${slice.map(c => `
+                    <tr onclick="selectClient(${c.id})" class="border-b border-[var(--card-border)] hover:bg-[var(--background)] cursor-pointer">
+                      <td class="py-2.5 px-2 font-bold">${c.name}<div class="text-[11px] font-normal text-[var(--muted-foreground)]">${c.weightKg}→${c.targetWeightKg}kg · BMI ${c.bmi}</div></td>
+                      <td class="py-2.5 px-2 text-[var(--muted-foreground)]">${c.goal}<div class="text-[11px]">${c.age}y ${c.gender} · ${c.tier}</div></td>
+                      <td class="py-2.5 px-2">${c.cal} / ${c.targetCal}</td>
+                      <td class="py-2.5 px-2">${c.pro}g / ${c.targetPro}g</td>
+                      <td class="py-2.5 px-2">${c.mins} min</td>
+                      <td class="py-2.5 px-2">${c.steps.toLocaleString()}</td>
+                      <td class="py-2.5 px-2">${Math.floor(c.sleepMin/60)}h ${c.sleepMin%60}m</td>
+                      <td class="py-2.5 px-2 font-semibold ${c.logged ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${c.logged ? 'Active' : 'Needs Check-in'}</td>
+                      <td class="py-2.5 px-2 text-right"><span class="px-2.5 py-1 rounded-lg border border-[var(--border)] font-bold">Open Drawer →</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <span class="text-[var(--muted-foreground)]">Page ${page} of ${totalPages} (${state.pageSize}/page)</span>
+            <div class="flex gap-1.5">
+              <button type="button" ${page <= 1 ? 'disabled' : ''} onclick="state.page=Math.max(1,state.page-1);render()"
+                class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer disabled:opacity-40">Prev</button>
+              <button type="button" ${page >= totalPages ? 'disabled' : ''} onclick="state.page=Math.min(${totalPages},state.page+1);render()"
+                class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer disabled:opacity-40">Next</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const drawerHtml = state.drawerOpen ? `
+        <div class="fixed inset-0 bg-black/60 z-50 flex justify-end" onclick="state.drawerOpen=false;render()">
+          <div class="w-full max-w-2xl bg-[var(--background)] h-full overflow-y-auto p-4 border-l border-[var(--border)]" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Client Inspector Drawer</span>
+              <button type="button" onclick="state.drawerOpen=false;render()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-bold cursor-pointer">Close ✕</button>
+            </div>
+            ${clientDetailHtml(selectedClient, false)}
+          </div>
+        </div>
+      ` : '';
+
+      return tableHtml + drawerHtml;
+    }
+
+    function updateButtons() {
+      const onCls = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const offCls = 'text-[var(--muted-foreground)]';
+      document.getElementById('btn-split').className = 'px-3 py-1.5 rounded-lg cursor-pointer transition ' + (state.layout === 'split' ? onCls : offCls);
+      document.getElementById('btn-table').className = 'px-3 py-1.5 rounded-lg cursor-pointer transition ' + (state.layout === 'table' ? onCls : offCls);
+      document.getElementById('btn-desktop').className = 'px-3 py-1.5 rounded-lg cursor-pointer transition ' + (state.vp === 'desktop' ? onCls : offCls);
+      document.getElementById('btn-mobile').className = 'px-3 py-1.5 rounded-lg cursor-pointer transition ' + (state.vp === 'mobile' ? onCls : offCls);
+    }
+
+    function render() {
+      updateButtons();
+      const filtered = getFiltered();
+      const selectedClient = CLIENTS.find(c => c.id === state.selectedId) || filtered[0];
+      const isMobile = state.vp === 'mobile';
+      const stage = document.getElementById('stage');
+      stage.className = isMobile
+        ? 'w-full max-w-[390px] border-4 border-[var(--card-border)] rounded-[1.75rem] p-3 bg-[var(--background)] space-y-3 shadow-xl'
+        : 'w-full space-y-4';
+
+      const body = state.layout === 'split'
+        ? renderSplitView(filtered, selectedClient, isMobile)
+        : renderTableView(filtered, selectedClient, isMobile);
+
+      stage.innerHTML = toolbarHtml(filtered.length) + body;
+    }
+
+    render();
+  </script>
+</body>
+</html>
